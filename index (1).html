@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTIVA | Outreach Planner</title><meta name="description" content="SmartTIVA weekly investor outreach planner.">
+<style>
+:root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#1d2340;background:#f5f6fb;font-synthesis:none;--muted:#586078;--border:#e2e5ef;--purple:#5141bb;--navy:#181838}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.48}[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9c91ff;outline-offset:2px}
+.shell{display:grid;grid-template-columns:222px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:29px 17px 21px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 6px;font-size:1.25rem;font-weight:750;letter-spacing:-.04em}.brand-icon{background:#b6aaff;color:#21165a;border-radius:11px;width:40px;height:40px;display:grid;place-items:center;font-size:1.55rem}.brand small{display:block;font-size:.62rem;letter-spacing:.12em;color:#bcbad8;margin-top:3px}.sidebar nav{display:grid;gap:7px;margin-top:53px}.nav{display:flex;gap:11px;align-items:center;border:0;background:none;color:#d4d2e9;text-align:left;border-radius:8px;padding:12px;font-size:.92rem}.nav span{width:20px;text-align:center}.nav:hover,.nav.active{background:#34305d;color:#fff}.nav.active{box-shadow:inset 3px 0 #b6aaff}.side-foot{margin-top:auto;padding:12px;font-size:.83rem;color:#d4d2e9}.dot{display:inline-block;background:#b6aaff;border-radius:50%;width:7px;height:7px;margin-right:8px}
+.top{height:64px;border-bottom:1px solid var(--border);background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(20px,4vw,54px);font-size:.88rem;color:var(--muted);gap:12px}.top span:first-child{font-weight:650;color:#303653}.content{padding:34px clamp(20px,4vw,54px) 22px;max-width:1530px;margin:auto}.intro,.table-heading,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px}.intro{margin-bottom:25px}.intro h1{font-size:clamp(1.75rem,3.1vw,2.65rem);line-height:1.1;letter-spacing:-.05em;margin:0 0 9px}p{color:var(--muted);margin:0;line-height:1.5}h2{font-size:1.2rem;letter-spacing:-.025em;margin:0 0 4px}.primary,.secondary,.danger{border-radius:8px;padding:10px 14px;white-space:nowrap;font-weight:650;font-size:.875rem;line-height:1.3}.primary{border:1px solid var(--purple);background:var(--purple);color:white}.primary:hover{background:#4030a6}.secondary{border:1px solid #d9dcec;background:#fff;color:#37365d}.secondary:hover{background:#f0eefb}.danger{border:1px solid #f1ccd1;background:#fff;color:#9c2133}.panel,.metric{background:#fff;border:1px solid var(--border);border-radius:13px}.controls{padding:16px 19px;justify-content:flex-start;margin-bottom:15px}.controls button{margin-left:auto;align-self:end}.controls label,.fields label{font-size:.875rem;font-weight:650;display:block;margin-bottom:6px}.hour-input{position:relative;width:132px}.hour-input input{width:100%;padding-right:48px}.hour-input span{position:absolute;right:12px;top:10px;font-size:.88rem;color:var(--muted);pointer-events:none}.model-control{min-width:205px}.model-control select{width:100%}input,select{border:1px solid #d6dbeb;border-radius:8px;min-height:40px;background:#fff;color:#202441;padding:8px 10px}select{appearance:none;padding-right:31px;background-image:linear-gradient(45deg,transparent 50%,#555776 50%),linear-gradient(135deg,#555776 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.metric{padding:15px 16px;min-height:109px}.metric.featured{background:#eeeaff;border-color:#ddd4ff}.metric-label{font-size:.87rem;color:#494f68;font-weight:650}.metric strong{display:block;font-size:clamp(1.28rem,2.4vw,1.95rem);letter-spacing:-.045em;margin:5px 0 3px;overflow-wrap:anywhere}.metric small{color:var(--muted);font-size:.79rem}.meter{height:4px;background:#ebe8f7;border-radius:6px;overflow:hidden;margin-top:8px}.meter span{height:100%;display:block;background:#7362d4}.table-panel{overflow:hidden}.table-heading{padding:16px 19px}.table-heading p{font-size:.875rem}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:.91rem;white-space:nowrap}th{background:#f1f2f9;font-size:.84rem;color:#505871;text-align:left}th,td{padding:11px 16px;border-top:1px solid var(--border)}td:first-child{font-weight:650}tbody tr:hover{background:#faf9ff}.num{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;border-radius:20px;padding:4px 9px;font-size:.8rem;font-weight:650;background:#edf0f6;color:#46506a}.tag.new{background:#ebe7ff;color:#4936a9}.tag.follow{background:#e2f5ee;color:#17624c}.empty{text-align:center;padding:32px;white-space:normal;color:var(--muted)}.model-note,.storage-note{font-size:.85rem;margin-top:13px}.storage-note{color:#626981}.list-actions{display:flex;gap:8px;flex-wrap:wrap}.list-actions input{width:170px}
+dialog{border:1px solid var(--border);border-radius:15px;padding:22px;width:min(610px,calc(100% - 26px));max-height:calc(100% - 24px);color:#202441}dialog::backdrop{background:#17163799}.dialog-heading,.dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:9px}.dialog-heading{margin-bottom:15px}.icon-button{background:#f0eefb;border:0;border-radius:7px;padding:1px 10px;font-size:1.5rem;color:#403677}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields input,.fields select{width:100%}.fields .wide{grid-column:1/-1}.fields p{font-size:.88rem}.dialog-actions{margin-top:19px;flex-wrap:wrap}.spacer{flex:1}
+@media(max-width:950px){.shell{grid-template-columns:175px minmax(0,1fr)}.sidebar{padding-inline:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.shell{display:block}.sidebar{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:10px;gap:8px}.brand{font-size:1rem;padding:0;gap:6px}.brand-icon{width:29px;height:29px;font-size:1rem}.brand small,.side-foot,.nav span{display:none}.sidebar nav{display:flex;margin:0;gap:2px}.nav{padding:8px;font-size:.83rem}.top{height:43px}.content{padding:21px 12px}.intro{align-items:flex-start}.intro p{font-size:.9rem}.controls,.investor-tools{flex-wrap:wrap}.controls button{margin-left:0}.metric{min-height:96px}.table-heading{padding:13px}.fields{gap:9px}}
+
+</style></head>
+<body><div class="shell"><aside class="sidebar">
+<div class="brand"><span class="brand-icon" aria-hidden="true">✳</span><div>SmartTIVA<small>INVESTOR OUTREACH</small></div></div>
+<nav aria-label="Workspace"><button class="nav active" data-view="plan"><span aria-hidden="true">▦</span> Weekly plan</button><button class="nav" data-view="investors"><span aria-hidden="true">☷</span> Investor list</button></nav>
+<div class="side-foot"><span class="dot"></span> Project demo</div></aside>
+<main><header class="top"><span>Outreach workspace</span><span id="date-label"></span></header>
+<div class="content">
+<section class="intro"><div><h1 id="page-title">Weekly outreach plan</h1><p id="page-description">Prioritize investor outreach around the hours you have this week.</p></div><button id="add" class="primary">＋ Add investor</button></section>
+<section id="plan">
+<div class="controls panel"><div><label for="hours">Available hours this week</label><div class="hour-input"><input id="hours" type="number" min="0" max="168" step=".01"><span>hrs</span></div></div><div class="model-control"><label for="mode">Scoring method</label><select id="mode"><option value="workbook">Workbook points</option><option value="probability">Reply estimates (%)</option></select></div><button class="secondary" id="assumptions">Assumptions</button></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<section class="panel table-panel"><div class="table-heading"><div><h2>Recommended outreach</h2><p id="plan-count"></p></div><button class="secondary" id="export">Export CSV</button></div><div class="table-scroll"><table><thead id="plan-head"></thead><tbody id="plan-body"></tbody></table></div></section>
+<p class="model-note" id="model-note"></p>
+</section>
+<section id="investors" hidden><section class="panel table-panel"><div class="table-heading investor-tools"><div><h2>Investor list</h2><p id="investor-count"></p></div><div class="list-actions"><input id="search" type="search" placeholder="Search investors" aria-label="Search investors"><button class="secondary" id="fresh">Start fresh</button></div></div><div class="table-scroll"><table><thead id="investor-head"></thead><tbody id="investor-body"></tbody></table></div></section><p class="model-note">The workbook examples are fictional. Newly added investors start as Not contacted.</p></section>
+<p id="storage-note" class="storage-note">Changes are saved in this browser.</p>
+</div></main></div>
+<dialog id="dialog"><form id="editor"><div class="dialog-heading"><h2 id="dialog-title"></h2><button class="icon-button" id="close" type="button" aria-label="Close">×</button></div><div id="fields" class="fields"></div><div class="dialog-actions"><button type="button" id="remove" class="danger" hidden>Remove investor</button><div class="spacer"></div><button type="button" id="cancel" class="secondary">Cancel</button><button class="primary" id="save">Save changes</button></div></form></dialog>
+<script>
+const examples = [
+  {
+    "name": "Example Investor 01",
+    "reply": "High",
+    "investment": 150000,
+    "likelihood": "Low",
+    "research": 0.5,
+    "first": 0.5,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 1,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 02",
+    "reply": "Medium",
+    "investment": 300000,
+    "likelihood": "Medium",
+    "research": 0.5,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 2,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 03",
+    "reply": "Low",
+    "investment": 750000,
+    "likelihood": "High",
+    "research": 0.5,
+    "first": 0.75,
+    "follow": 0.5,
+    "status": "Follow-up due",
+    "id": 3,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 04",
+    "reply": "High",
+    "investment": 150000,
+    "likelihood": "Low",
+    "research": 1.5,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 4,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 05",
+    "reply": "Medium",
+    "investment": 200000,
+    "likelihood": "Medium",
+    "research": 0.75,
+    "first": 0.5,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 5,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 06",
+    "reply": "Low",
+    "investment": 2000000,
+    "likelihood": "High",
+    "research": 0.75,
+    "first": 0.5,
+    "follow": 0.5,
+    "status": "Awaiting response",
+    "id": 6,
+    "date": "2026-12-01",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 07",
+    "reply": "High",
+    "investment": 100000,
+    "likelihood": "Low",
+    "research": 0.75,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 7,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 08",
+    "reply": "Medium",
+    "investment": 300000,
+    "likelihood": "Medium",
+    "research": 1.5,
+    "first": 0.5,
+    "follow": 0.25,
+    "status": "Follow-up due",
+    "id": 8,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 09",
+    "reply": "Low",
+    "investment": 750000,
+    "likelihood": "High",
+    "research": 1.5,
+    "first": 0.5,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 9,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 10",
+    "reply": "High",
+    "investment": 150000,
+    "likelihood": "Low",
+    "research": 1,
+    "first": 0.75,
+    "follow": 0.5,
+    "status": "Not contacted",
+    "id": 10,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 11",
+    "reply": "Medium",
+    "investment": 300000,
+    "likelihood": "Medium",
+    "research": 0.5,
+    "first": 0.25,
+    "follow": 0.5,
+    "status": "Declined",
+    "id": 11,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 12",
+    "reply": "Low",
+    "investment": 2000000,
+    "likelihood": "High",
+    "research": 1.5,
+    "first": 0.75,
+    "follow": 0.5,
+    "status": "Not contacted",
+    "id": 12,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 13",
+    "reply": "Medium",
+    "investment": 50000,
+    "likelihood": "Low",
+    "research": 1.5,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Follow-up due",
+    "id": 13,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 14",
+    "reply": "Medium",
+    "investment": 300000,
+    "likelihood": "Medium",
+    "research": 1.5,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 14,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 15",
+    "reply": "Low",
+    "investment": 1000000,
+    "likelihood": "High",
+    "research": 1,
+    "first": 0.75,
+    "follow": 0.5,
+    "status": "Not contacted",
+    "id": 15,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 16",
+    "reply": "High",
+    "investment": 50000,
+    "likelihood": "Low",
+    "research": 0.75,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 16,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 17",
+    "reply": "Medium",
+    "investment": 500000,
+    "likelihood": "Medium",
+    "research": 1,
+    "first": 0.5,
+    "follow": 0.25,
+    "status": "Follow-up due",
+    "id": 17,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 18",
+    "reply": "Low",
+    "investment": 2000000,
+    "likelihood": "High",
+    "research": 1,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 18,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 19",
+    "reply": "High",
+    "investment": 100000,
+    "likelihood": "Low",
+    "research": 1.5,
+    "first": 0.25,
+    "follow": 0.5,
+    "status": "Interested",
+    "id": 19,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  },
+  {
+    "name": "Example Investor 20",
+    "reply": "Medium",
+    "investment": 200000,
+    "likelihood": "Medium",
+    "research": 1.5,
+    "first": 0.25,
+    "follow": 0.25,
+    "status": "Not contacted",
+    "id": 20,
+    "date": "",
+    "pct": null,
+    "investPct": null
+  }
+];
+
+const levels = ['Low', 'Medium', 'High'];
+const statuses = ['Not contacted', 'Awaiting response', 'Follow-up due', 'Interested', 'Declined'];
+const defaults = {
+  hours: 10, newLimit: 5, highLimit: 2, multiplier: 1.5, days: 7,
+  points: [1, 2, 3], replyRates: [12, 25, 45], investmentRates: [5, 15, 30]
+};
+
+function dateKey(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(date);
+}
+
+function calculate(row, settings, mode, today = dateKey()) {
+  const elapsed = (Date.parse(today) - Date.parse(row.date)) / 86400000;
+  const status = row.status === 'Awaiting response' && elapsed >= settings.days
+    ? 'Follow-up due' : row.status;
+  const isNew = status === 'Not contacted';
+  const isFollow = status === 'Follow-up due';
+  const due = isNew || isFollow;
+  const weight = isFollow ? settings.multiplier : 1;
+  const replyIndex = levels.indexOf(row.reply);
+  const investIndex = levels.indexOf(row.likelihood);
+  const points = due ? settings.points[replyIndex] * weight : 0;
+  const reply = due ? Math.min(1, (row.pct ?? settings.replyRates[replyIndex]) * weight / 100) : 0;
+  const expected = reply * row.investment * (row.investPct ?? settings.investmentRates[investIndex]) / 100;
+  const priority = points * row.investment;
+  const time = isFollow ? Math.round(row.follow * 100)
+    : isNew ? Math.round(row.research * 100) + Math.round(row.first * 100) : 0;
+  return {
+    ...row, status, due, isNew, high: row.likelihood === 'High', time, reply, expected, priority,
+    score: mode === 'probability' ? expected : priority
+  };
+}
+
+function optimize(rows, settings) {
+  const budget = Math.round(settings.hours * 100);
+  const initial = { time: 0, first: 0, high: 0, score: 0, rows: [] };
+  let states = new Map([['0:0', [initial]]]);
+  for (const row of rows) {
+    if (!row.due || row.score <= 0 || row.time > budget) continue;
+    const candidates = new Map([...states].map(([key, values]) => [key, [...values]]));
+    for (const options of states.values()) {
+      for (const option of options) {
+        const time = option.time + row.time;
+        const first = option.first + Number(row.isNew);
+        const high = option.high + Number(row.high);
+        if (time > budget || first > settings.newLimit || high > settings.highLimit) continue;
+        const key = first + ':' + high;
+        const candidate = { time, first, high, score: option.score + row.score, rows: [...option.rows, row] };
+        if (!candidates.has(key)) candidates.set(key, []);
+        candidates.get(key).push(candidate);
+      }
+    }
+    // For the same email and High counts, keep only plans that improve score as time increases.
+    for (const [key, options] of candidates) {
+      options.sort((a, b) => a.time - b.time || b.score - a.score);
+      let bestScore = -Infinity;
+      candidates.set(key, options.filter(option => {
+        if (option.score <= bestScore) return false;
+        bestScore = option.score;
+        return true;
+      }));
+    }
+    states = candidates;
+  }
+  let best = initial;
+  for (const options of states.values()) {
+    const option = options.at(-1);
+    if (option.score > best.score || (option.score === best.score && option.time < best.time)) {
+      best = option;
+    }
+  }
+  return best;
+}
+
+const $ = id => document.getElementById(id);
+const storageKey = 'smartiva-outreach-v1';
+const initial = () => ({ rows: structuredClone(examples), settings: structuredClone(defaults), mode: 'workbook' });
+let state = initial();
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) state = JSON.parse(saved);
+} catch {
+  $('storage-note').textContent = 'Browser storage could not be read.';
+}
+let view = 'plan';
+let plan;
+let saveEditor;
+const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const fmt = value => number.format(value);
+const money = value => '$' + fmt(value);
+const percent = value => fmt(value * 100) + '%';
+const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+const statusTag = (label, variant = '') => '<span class="tag ' + variant + '">' + escapeHtml(label) + '</span>';
+const action = row => row.isNew ? 'New contact' : 'Follow up';
+const today = () => dateKey();
+const modeLabel = () => state.mode === 'probability' ? 'Expected investment' : 'Priority score';
+const scoreLabel = row => state.mode === 'probability' ? money(row.expected) : fmt(row.priority);
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    $('storage-note').textContent = 'Browser storage is unavailable. Changes last for this session.';
+  }
+}
+
+function metric(label, value, detail, featured = false, fraction = null) {
+  const meter = fraction === null ? '' :
+    '<div class="meter" aria-hidden="true"><span style="width:' + (fraction * 100) + '%"></span></div>';
+  return '<article class="metric ' + (featured ? 'featured' : '') + '"><div class="metric-label">' +
+    label + '</div><strong>' + value + '</strong><small>' + detail + '</small>' + meter + '</article>';
+}
+
+function headings(labels) {
+  return '<tr>' + labels.map(label => '<th scope="col">' + label + '</th>').join('') + '</tr>';
+}
+
+function empty(columns, message) {
+  return '<tr><td class="empty" colspan="' + columns + '">' + message + '</td></tr>';
+}
+
+function render() {
+  const { settings, mode } = state;
+  const rows = state.rows.map(row => calculate(row, settings, mode, today()));
+  plan = optimize(rows, settings);
+  const probability = mode === 'probability';
+  const expectedReplies = plan.rows.reduce((total, row) => total + row.reply, 0);
+  const hours = plan.time / 100;
+  $('hours').value = settings.hours;
+  $('mode').value = mode;
+  $('date-label').textContent = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric'
+  }).format(new Date());
+  $('metrics').innerHTML =
+    metric('Hours scheduled', fmt(hours) + ' h', 'of ' + fmt(settings.hours) + ' h available', false,
+      settings.hours ? hours / settings.hours : 0) +
+    metric('New contacts', plan.first, 'of ' + settings.newLimit + ' allowed') +
+    (probability ? metric('Expected replies', fmt(expectedReplies), 'Sum of reply probabilities') :
+      metric('High-likelihood contacts', plan.high, 'of ' + settings.highLimit + ' allowed')) +
+    metric(probability ? 'Expected investment' : 'Total priority score',
+      probability ? money(plan.score) : fmt(plan.score), 'Across all planned actions', true);
+  $('plan-count').textContent = plan.rows.length + (plan.rows.length === 1 ? ' action' : ' actions') +
+    ' · ' + (plan.rows.length - plan.first) + ' follow-ups' +
+    (probability ? ' · ' + plan.high + ' of ' + settings.highLimit + ' High-likelihood slots used' : '');
+  $('plan-head').innerHTML = headings(['Investor', 'Action', 'Hours', ...(probability ? ['Reply chance'] : []), modeLabel()]);
+  $('plan-body').innerHTML = plan.rows.map(row => '<tr><td>' + escapeHtml(row.name) + '</td><td>' +
+    statusTag(action(row), row.isNew ? 'new' : 'follow') + '</td><td class="num">' +
+    fmt(row.time / 100) + '</td>' + (probability ? '<td class="num">' + percent(row.reply) + '</td>' : '') +
+    '<td class="num">' + scoreLabel(row) + '</td></tr>').join('') ||
+    empty(probability ? 5 : 4, 'No eligible outreach fits the current limits.');
+  $('model-note').textContent = probability ?
+    'Expected investment is reply chance × possible investment × chance of investing if they reply. Expected replies can be fractional because they represent an average.' :
+    'Priority score is reply points × possible investment. The optimizer selects the highest-scoring plan within your limits.';
+  $('export').disabled = !plan.rows.length;
+  $('add').disabled = state.rows.length >= 60;
+  renderInvestors(rows);
+}
+
+function renderInvestors(rows = state.rows.map(row => calculate(row, state.settings, state.mode))) {
+  const query = $('search').value.trim().toLowerCase();
+  const visible = rows.filter(row => row.name.toLowerCase().includes(query));
+  $('investor-count').textContent = visible.length + ' of ' + rows.length + ' investors';
+  $('investor-head').innerHTML = headings(['Investor', 'Status', 'Possible investment', 'Hours needed', modeLabel(), 'Edit']);
+  $('investor-body').innerHTML = visible.map(row => '<tr><td>' + escapeHtml(row.name) + '</td><td>' +
+    statusTag(row.status, row.status === 'Follow-up due' ? 'follow' : '') + '</td><td class="num">' +
+    money(row.investment) + '</td><td class="num">' + (row.due ? fmt(row.time / 100) : '—') +
+    '</td><td class="num">' + (row.due ? scoreLabel(row) : '—') + '</td><td><button class="secondary" data-edit="' +
+    Number(row.id) + '" aria-label="Edit ' + escapeHtml(row.name) + '">Edit</button></td></tr>').join('') ||
+    empty(6, rows.length ? 'No investors match your search.' : 'Your list is empty. Add an investor to get started.');
+}
+
+function showView(next) {
+  view = next;
+  const isPlan = view === 'plan';
+  $('plan').hidden = !isPlan;
+  $('investors').hidden = isPlan;
+  $('page-title').textContent = isPlan ? 'Weekly outreach plan' : 'Investor list';
+  $('page-description').textContent = isPlan ?
+    'Prioritize investor outreach around the hours you have this week.' :
+    'Update your estimates, outreach effort and contact history.';
+  document.querySelectorAll('[data-view]').forEach(button => {
+    const active = button.dataset.view === view;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+}
+
+function field(label, name, value, attrs = '', width = '') {
+  return '<div class="' + width + '"><label for="field-' + name + '">' + label + '</label><input id="field-' +
+    name + '" name="' + name + '" value="' + escapeHtml(value ?? '') + '" ' + attrs + '></div>';
+}
+
+function selectField(label, name, value, options) {
+  return '<div><label for="field-' + name + '">' + label + '</label><select id="field-' + name +
+    '" name="' + name + '">' + options.map(option => '<option' + (option === value ? ' selected' : '') +
+    '>' + option + '</option>').join('') + '</select></div>';
+}
+
+const numeric = (max, step = '.01', required = true) =>
+  'type="number" min="0" max="' + max + '" step="' + step + '"' + (required ? ' required' : '');
+
+function openEditor(title, fields, onSave, onRemove = null) {
+  $('dialog-title').textContent = title;
+  $('fields').innerHTML = fields;
+  $('remove').hidden = !onRemove;
+  $('remove').onclick = onRemove;
+  $('save').textContent = 'Save changes';
+  saveEditor = onSave;
+  $('dialog').showModal();
+}
+
+function editInvestor(existing) {
+  const row = existing ?? {
+    name: '', reply: 'Medium', investment: '', likelihood: 'Medium', research: .5, first: .5,
+    follow: .25, status: 'Not contacted', date: '', pct: null, investPct: null
+  };
+  const replyFallback = state.settings.replyRates[levels.indexOf(row.reply)];
+  const investFallback = state.settings.investmentRates[levels.indexOf(row.likelihood)];
+  openEditor(existing ? 'Edit investor' : 'Add investor',
+    field('Investor name', 'name', row.name, 'required maxlength="120" pattern=".*\\S.*"', 'wide') +
+    selectField('Status', 'status', row.status, statuses) + field('Date last contacted', 'date', row.date, 'type="date"') +
+    field('Possible investment ($)', 'investment', row.investment, numeric(100000000000)) +
+    selectField('Likelihood to invest', 'likelihood', row.likelihood, levels) +
+    selectField('Reply chance category', 'reply', row.reply, levels) +
+    field('Reply estimate (%)', 'pct', row.pct, numeric(100, '.01', false) + ' placeholder="' + replyFallback + '% default"') +
+    field('Chance of investing if they reply (%)', 'investPct', row.investPct,
+      numeric(100, '.01', false) + ' placeholder="' + investFallback + '% default"') +
+    field('Research hours', 'research', row.research, numeric(168)) +
+    field('First message hours', 'first', row.first, numeric(168)) +
+    field('Follow-up hours', 'follow', row.follow, numeric(168)) +
+    '<p class="wide">Optional percentages use the category defaults when left blank. Workbook points use the categories.</p>',
+    data => {
+      const updated = Object.fromEntries(data);
+      updated.id = existing?.id ?? Math.max(0, ...state.rows.map(item => item.id)) + 1;
+      updated.name = updated.name.trim();
+      for (const key of ['investment', 'research', 'first', 'follow']) updated[key] = Number(updated[key]);
+      for (const key of ['pct', 'investPct']) updated[key] = updated[key] === '' ? null : Number(updated[key]);
+      if (existing) state.rows = state.rows.map(item => item.id === existing.id ? updated : item);
+      else state.rows.push(updated);
+      showView('investors');
+    },
+    existing ? () => {
+      if (confirm('Remove ' + row.name + ' from the investor list?')) {
+        state.rows = state.rows.filter(item => item.id !== existing.id);
+        closeAndUpdate();
+      }
+    } : null
+  );
+  for (const [category, estimate, rates] of [
+    ['reply', 'pct', state.settings.replyRates], ['likelihood', 'investPct', state.settings.investmentRates]
+  ]) {
+    $('field-' + category).addEventListener('change', event => {
+      $('field-' + estimate).placeholder = rates[levels.indexOf(event.target.value)] + '% default';
+    });
+  }
+}
+
+function editAssumptions() {
+  const settings = state.settings;
+  openEditor('Planning assumptions',
+    '<p class="wide">These defaults are prefilled. Edit them when you want to change how the weekly plan is built.</p>' +
+    field('Maximum first-time emails', 'newLimit', settings.newLimit, numeric(60, '1')) +
+    field('Maximum High-likelihood contacts', 'highLimit', settings.highLimit, numeric(60, '1')) +
+    field('Follow-up reply multiplier', 'multiplier', settings.multiplier, numeric(100)) +
+    field('Days before a follow-up is due', 'days', settings.days, numeric(365, '1')) +
+    levels.map((level, i) => field(level + ' reply points', 'points' + i, settings.points[i], numeric(100)) +
+      field(level + ' default reply (%)', 'replyRates' + i, settings.replyRates[i], numeric(100))).join('') +
+    levels.map((level, i) => field(level + ' default invest chance (%)', 'investmentRates' + i,
+      settings.investmentRates[i], numeric(100))).join('') +
+    '<p class="wide">The workbook counts investors marked High under Likelihood to invest toward the High-likelihood cap, including follow-ups. Percentage defaults are illustrative estimates.</p>',
+    data => {
+      for (const key of ['newLimit', 'highLimit', 'multiplier', 'days']) settings[key] = Number(data.get(key));
+      for (const key of ['points', 'replyRates', 'investmentRates']) {
+        settings[key] = levels.map((_, i) => Number(data.get(key + i)));
+      }
+    }
+  );
+}
+
+function closeAndUpdate() {
+  $('dialog').close();
+  persist();
+  render();
+}
+
+function exportPlan() {
+  const probability = state.mode === 'probability';
+  const header = ['Investor', 'Action', 'Hours', ...(probability ? ['Reply chance (%)'] : []), modeLabel()];
+  const rows = plan.rows.map(row => [
+    /^[\s]*[=+@-]/.test(row.name) || /^[\t\r\n]/.test(row.name) ? "'" + row.name : row.name,
+    action(row), row.time / 100, ...(probability ? [Number((row.reply * 100).toFixed(2))] : []),
+    Number(row.score.toFixed(2))
+  ]);
+  const csv = [header, ...rows].map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'smartiva-outreach-' + today() + '.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.querySelectorAll('[data-view]').forEach(button => button.onclick = () => showView(button.dataset.view));
+$('hours').addEventListener('input', event => {
+  const input = event.target;
+  if (!input.validity.valid || input.value === '') return;
+  const cursorValue = input.value;
+  state.settings.hours = input.valueAsNumber;
+  persist();
+  render();
+  input.value = cursorValue;
+});
+$('hours').addEventListener('blur', event => {
+  event.target.value = state.settings.hours;
+});
+$('mode').onchange = event => {
+  state.mode = event.target.value;
+  persist();
+  render();
+};
+$('search').oninput = () => renderInvestors();
+$('investor-body').onclick = event => {
+  const button = event.target.closest('[data-edit]');
+  if (button) editInvestor(state.rows.find(row => row.id === Number(button.dataset.edit)));
+};
+$('add').onclick = () => editInvestor();
+$('assumptions').onclick = editAssumptions;
+$('export').onclick = exportPlan;
+$('fresh').onclick = () => {
+  openEditor('Start a new list', '<p class="wide">Clear the current investor list for a first-use walkthrough, or reload the 20 workbook examples to show a mix of first contacts and follow-ups.</p>',
+    () => {
+      state.rows = $('replace-list').value === 'examples' ? structuredClone(examples) : [];
+      $('search').value = '';
+    });
+  $('fields').insertAdjacentHTML('beforeend',
+    '<div class="wide"><label for="replace-list">Investor list</label><select id="replace-list"><option value="blank">Empty list</option><option value="examples">Workbook examples</option></select></div>');
+  $('save').textContent = 'Replace list';
+};
+$('editor').onsubmit = event => {
+  event.preventDefault();
+  saveEditor(new FormData(event.target));
+  closeAndUpdate();
+};
+$('cancel').onclick = $('close').onclick = () => $('dialog').close();
+showView(view);
+render();
+
+</script>
+</body></html>
